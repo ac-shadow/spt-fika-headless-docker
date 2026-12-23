@@ -31,7 +31,8 @@ RUN apt-get update \
         libudev1 libvulkan1 libx11-6 libxcomposite1 libxcursor1 libxext6 libxfixes3 libxi6 \
         libxinerama1 libxrandr2 libxrender1 \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -m 1777 /tmp/.X11-unix
+    && mkdir -m 1777 /tmp/.X11-unix \
+    && mkdir /data
 
 COPY --link --from=wine /opt/wine /opt/wine
 
@@ -46,6 +47,5 @@ ENV PATH=/opt/wine/bin:$PATH \
 COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
 EXPOSE 25565/udp
-VOLUME /data
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

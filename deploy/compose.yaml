@@ -14,7 +14,6 @@ services:
       FORCE_IP: ${FORCE_IP:-}
     volumes:
       - ./game:/game
-      - ./data:/data
     logging:
       driver: local
       options:
