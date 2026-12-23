@@ -1,0 +1,22 @@
+services:
+  fika-headless:
+    container_name: fika-headless
+    image: ghcr.io/ac-shadow/spt-fika-headless-docker:latest
+    # Restarts the client after each raid
+    restart: unless-stopped
+    ports:
+      - "25565:25565/udp"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      SERVER_URL: ${SERVER_URL:?}
+      PROFILE_ID: ${PROFILE_ID:?}
+      FORCE_IP: ${FORCE_IP:-}
+    volumes:
+      - ./game:/game
+      - ./data:/data
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
